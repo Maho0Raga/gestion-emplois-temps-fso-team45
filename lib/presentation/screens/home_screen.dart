@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../../domain/entities/utilisateur.dart';
+import '../providers/auth_provider.dart';
+import 'admin/admin_dashboard.dart';
+import 'enseignant/enseignant_home.dart';
+import 'etudiant/etudiant_home.dart';
+import 'login_screen.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final user = context.watch<AuthProvider>().currentUser;
+    if (user == null) {
+      return const LoginScreen();
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(_title(user.role)),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Center(child: Text(user.prenom, style: const TextStyle(fontSize: 14))),
+          ),
+          IconButton(
+            tooltip: 'Déconnexion',
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              await context.read<AuthProvider>().logout();
+              if (context.mounted) {
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(builder: (_) => const LoginScreen()),
+                );
+              }
+            },
+          ),
+        ],
+      ),
+      body: _body(user),
+    );
+  }
+
+  String _title(RoleUtilisateur role) {
+    switch (role) {
+      case RoleUtilisateur.admin:
+        return 'Espace Administrateur';
+      case RoleUtilisateur.enseignant:
+        return 'Espace Enseignant';
+      case RoleUtilisateur.etudiant:
+        return 'Espace Étudiant';
+    }
+  }
+
+  Widget _body(Utilisateur user) {
+    switch (user.role) {
+      case RoleUtilisateur.admin:
+        return const AdminDashboard();
+      case RoleUtilisateur.enseignant:
+        return EnseignantHome(user: user);
+      case RoleUtilisateur.etudiant:
+        return EtudiantHome(user: user);
+    }
+  }
+}
