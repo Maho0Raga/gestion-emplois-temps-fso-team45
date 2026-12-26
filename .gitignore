@@ -41,3 +41,6 @@ app.*.map.json
 
 # Environment
 .env
+
+# APK local de test (genere par CI)
+docs/app-debug.apk
