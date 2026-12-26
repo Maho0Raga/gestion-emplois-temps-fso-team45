@@ -1,0 +1,85 @@
+# Gestion des emplois du temps (Team 45)
+
+Application mobile Flutter pour la gestion et la consultation des emplois du temps (FSO - Oujda).
+
+## Équipe (Team 45)
+- Mahassine Aissi
+- Mustapha Kasm
+
+Sujet: **Gestion des emplois du temps**
+
+## Fonctionnalités
+- Connexion locale (comptes de démonstration)
+- Rôles: Administrateur, Enseignant, Étudiant
+- Administrateur:
+  - gestion des groupes
+  - gestion des matières
+  - gestion des salles
+  - gestion des enseignants
+  - gestion des séances (emploi du temps)
+  - détection de conflits (salle / enseignant / groupe)
+- Enseignant:
+  - consultation de son emploi du temps par jour
+- Étudiant:
+  - consultation de l'emploi du temps de son groupe (vue jour / semaine)
+- Détails d'une séance (matière, enseignant, salle, groupe, horaire)
+
+## Technologies
+- Flutter (stable) / Dart 3
+- SQLite local (`sqflite`)
+- Gestion d'état: `Provider`
+- Packages: provider, sqflite, path, intl, uuid, shared_preferences, flutter_dotenv
+
+## Architecture
+```text
+lib/
+  core/
+    constants/
+    db/
+    theme/
+    utils/
+  data/
+    datasources/
+    models/
+    repositories/
+  domain/
+    entities/
+    repositories/
+  presentation/
+    providers/
+    screens/
+    widgets/
+```
+
+## Installation
+1. Installer Flutter (stable) et Dart 3.
+2. Cloner le dépôt:
+   ```bash
+   git clone <url-du-repo>
+   cd emploi_du_temps
+   ```
+3. Installer les dépendances:
+   ```bash
+   flutter pub get
+   ```
+4. Lancer l'application:
+   ```bash
+   flutter run
+   ```
+
+## Comptes de démonstration
+- Admin: `admin@fso.ma` / `admin123`
+- Enseignant: `omar.benali@fso.ma` / `ens123`
+- Enseignant: `sara.elamrani@fso.ma` / `ens123`
+- Étudiant: `mahassine@etu.fso.ma` / `etu123`
+- Étudiant: `mustapha@etu.fso.ma` / `etu123`
+
+## Générer un APK
+```bash
+flutter build apk --release
+```
+Le fichier APK sera généré dans `build/app/outputs/flutter-apk/app-release.apk`.
+
+## Remarques
+- Les données sont locales (SQLite) et fictives.
+- Le fichier `.env` est ignoré par Git (voir `.env.example`).
