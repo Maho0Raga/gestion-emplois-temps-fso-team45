@@ -85,3 +85,8 @@ Le fichier APK sera généré dans `build/app/outputs/flutter-apk/app-release.ap
 ## Remarques
 - Les données sont locales (SQLite) et fictives.
 - Le fichier `.env` est ignoré par Git (voir `.env.example`).
+- La page Profil permet d'ajouter une photo (caméra ou galerie) enregistrée localement sur l'appareil.
+
+## Dépôt GitHub
+- https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45
+
