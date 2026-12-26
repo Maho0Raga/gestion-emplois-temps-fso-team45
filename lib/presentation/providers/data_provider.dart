@@ -53,13 +53,17 @@ class DataProvider extends ChangeNotifier {
   }
 
   // Helpers
-  Groupe? getGroupeById(String id) => groupes.where((g) => g.id == id).cast<Groupe?>().firstWhere((e) => true, orElse: () => null);
+  Groupe? getGroupeById(String? id) => id == null ? null : groupes.where((g) => g.id == id).cast<Groupe?>().firstWhere((e) => true, orElse: () => null);
   Matiere? getMatiereById(String id) => matieres.where((m) => m.id == id).cast<Matiere?>().firstWhere((e) => true, orElse: () => null);
   Salle? getSalleById(String id) => salles.where((s) => s.id == id).cast<Salle?>().firstWhere((e) => true, orElse: () => null);
   Utilisateur? getUserById(String id) => utilisateurs.where((u) => u.id == id).cast<Utilisateur?>().firstWhere((e) => true, orElse: () => null);
 
   List<Seance> seancesPourGroupe(String groupeId) {
-    final list = seances.where((s) => s.groupeId == groupeId).toList();
+    final groupe = getGroupeById(groupeId);
+    final list = seances.where((s) {
+      if (s.groupeId == groupeId) return true;
+      return s.groupeId == null && groupe != null && s.semestre == groupe.niveau;
+    }).toList();
     list.sort(_sortSeance);
     return list;
   }
@@ -115,7 +119,9 @@ class DataProvider extends ChangeNotifier {
       if (!chevauche) continue;
       if (autre.salleId == s.salleId) return 'Conflit: la salle est déjà occupée sur ce créneau.';
       if (autre.enseignantId == s.enseignantId) return "Conflit: l'enseignant a déjà une séance sur ce créneau.";
-      if (autre.groupeId == s.groupeId) return 'Conflit: le groupe a déjà une séance sur ce créneau.';
+      final publicA = _publicCible(autre);
+      final publicB = _publicCible(s);
+      if (publicA.any(publicB.contains)) return 'Conflit: un groupe a déjà une séance sur ce créneau.';
     }
     return null;
   }
@@ -129,4 +135,10 @@ class DataProvider extends ChangeNotifier {
   }
 
   Future<void> deleteSeance(String id) async { await seanceRepo.delete(id); await loadAll(); }
+
+  /// Groupes concernés par une séance : un cours sans groupe est commun au semestre.
+  Set<String> _publicCible(Seance s) {
+    if (s.groupeId != null) return {s.groupeId!};
+    return groupes.where((g) => g.niveau == s.semestre).map((g) => g.id).toSet();
+  }
 }
