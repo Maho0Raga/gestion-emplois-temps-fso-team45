@@ -6,6 +6,7 @@ import 'admin/admin_dashboard.dart';
 import 'enseignant/enseignant_home.dart';
 import 'etudiant/etudiant_home.dart';
 import 'login_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -21,6 +22,15 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(_title(user.role)),
         actions: [
+          IconButton(
+            tooltip: 'Profil',
+            icon: const Icon(Icons.person_outline),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => ProfileScreen(user: user)),
+              );
+            },
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Center(child: Text(user.prenom, style: const TextStyle(fontSize: 14))),
