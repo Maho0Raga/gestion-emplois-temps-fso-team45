@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../providers/data_provider.dart';
 import 'manage_groupes_screen.dart';
 import 'manage_matieres_screen.dart';
@@ -20,7 +21,14 @@ class AdminDashboard extends StatelessWidget {
         children: [
           Text('Tableau de bord', style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 4),
-          Text('Gérer les données et les emplois du temps.', style: TextStyle(color: Colors.grey[700])),
+          Text(
+            '${AppConstants.universite} • ${AppConstants.faculte}',
+            style: TextStyle(color: Colors.grey[700]),
+          ),
+          Text(
+            '${AppConstants.filiere} • Semestres S1, S3 et S5 • 2026/2027',
+            style: TextStyle(color: Colors.grey[600], fontSize: 13),
+          ),
           const SizedBox(height: 16),
           Wrap(
             spacing: 10,

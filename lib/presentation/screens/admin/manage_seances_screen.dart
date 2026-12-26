@@ -15,16 +15,23 @@ class ManageSeancesScreen extends StatefulWidget {
 
 class _ManageSeancesScreenState extends State<ManageSeancesScreen> {
   String? _groupeId;
+  bool _filtreInitialise = false;
   String _jour = 'Tous';
 
   @override
   Widget build(BuildContext context) {
     final data = context.watch<DataProvider>();
     final groupes = data.groupes;
-    _groupeId ??= groupes.isNotEmpty ? groupes.first.id : null;
+    if (!_filtreInitialise && groupes.isNotEmpty) {
+      _groupeId = groupes.first.id;
+      _filtreInitialise = true;
+    }
 
+    final groupe = _groupeId == null ? null : data.getGroupeById(_groupeId!);
     final filtered = data.seances.where((s) {
-      final okGroupe = _groupeId == null || s.groupeId == _groupeId;
+      final okGroupe = _groupeId == null ||
+          s.groupeId == _groupeId ||
+          (s.groupeId == null && groupe != null && s.semestre == groupe.niveau);
       final okJour = _jour == 'Tous' || s.jour == _jour;
       return okGroupe && okJour;
     }).toList()
@@ -51,7 +58,10 @@ class _ManageSeancesScreenState extends State<ManageSeancesScreen> {
                   child: DropdownButtonFormField<String>(
                     initialValue: _groupeId,
                     decoration: const InputDecoration(labelText: 'Groupe'),
-                    items: groupes.map((g) => DropdownMenuItem(value: g.id, child: Text(g.nom))).toList(),
+                    items: [
+                      const DropdownMenuItem<String>(value: null, child: Text('Tous les groupes')),
+                      ...groupes.map((g) => DropdownMenuItem(value: g.id, child: Text('${g.nom} (${g.niveau})'))),
+                    ],
                     onChanged: (v) => setState(() => _groupeId = v),
                   ),
                 ),
@@ -88,7 +98,7 @@ class _ManageSeancesScreenState extends State<ManageSeancesScreen> {
                             matiere: matiere,
                             salle: salle,
                             enseignant: ens,
-                            sousTitre: '${s.jour} • ${salle?.nom ?? ''} • ${groupe?.nom ?? ''}',
+                            sousTitre: '${s.jour} • ${salle?.nom ?? ''} • ${groupe?.nom ?? '${s.semestre} (commun)'}',
                             onTap: () => Navigator.push(context, MaterialPageRoute(
                               builder: (_) => SeanceDetailScreen(seance: s, matiere: matiere, salle: salle, enseignant: ens, groupe: groupe),
                             )),
@@ -149,7 +159,8 @@ class _ManageSeancesScreenState extends State<ManageSeancesScreen> {
 
     String matiereId = seance?.matiereId ?? data.matieres.first.id;
     String enseignantId = seance?.enseignantId ?? data.enseignants.first.id;
-    String groupeId = seance?.groupeId ?? data.groupes.first.id;
+    String semestre = seance?.semestre ?? AppConstants.semestres.first;
+    String? groupeId = seance?.groupeId;
     String salleId = seance?.salleId ?? data.salles.first.id;
     String jour = seance?.jour ?? 'Lundi';
     String type = seance?.type ?? 'Cours';
@@ -183,10 +194,30 @@ class _ManageSeancesScreenState extends State<ManageSeancesScreen> {
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
+                    initialValue: semestre,
+                    decoration: const InputDecoration(labelText: 'Semestre'),
+                    items: AppConstants.semestres
+                        .map((s) => DropdownMenuItem(value: s, child: Text(s)))
+                        .toList(),
+                    onChanged: (v) => setLocal(() {
+                      semestre = v!;
+                      if (groupeId != null &&
+                          data.getGroupeById(groupeId)?.niveau != semestre) {
+                        groupeId = null;
+                      }
+                    }),
+                  ),
+                  const SizedBox(height: 10),
+                  DropdownButtonFormField<String>(
                     initialValue: groupeId,
-                    decoration: const InputDecoration(labelText: 'Groupe'),
-                    items: data.groupes.map((g) => DropdownMenuItem(value: g.id, child: Text(g.nom))).toList(),
-                    onChanged: (v) => setLocal(() => groupeId = v!),
+                    decoration: const InputDecoration(labelText: 'Groupe / destinataire'),
+                    items: [
+                      const DropdownMenuItem<String>(value: null, child: Text('Cours commun au semestre')),
+                      ...data.groupes
+                          .where((g) => g.niveau == semestre)
+                          .map((g) => DropdownMenuItem(value: g.id, child: Text(g.nom))),
+                    ],
+                    onChanged: (v) => setLocal(() => groupeId = v),
                   ),
                   const SizedBox(height: 10),
                   DropdownButtonFormField<String>(
@@ -243,6 +274,7 @@ class _ManageSeancesScreenState extends State<ManageSeancesScreen> {
                   matiereId: matiereId,
                   enseignantId: enseignantId,
                   groupeId: groupeId,
+                  semestre: semestre,
                   salleId: salleId,
                   jour: jour,
                   heureDebut: debutCtrl.text.trim(),
