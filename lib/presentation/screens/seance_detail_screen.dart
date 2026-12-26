@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/constants/app_constants.dart';
 import '../../domain/entities/groupe.dart';
 import '../../domain/entities/matiere.dart';
 import '../../domain/entities/salle.dart';
@@ -42,12 +43,17 @@ class SeanceDetailScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
+          _row(Icons.school_outlined, 'Semestre', '${seance.semestre} • ${AppConstants.filiere}'),
           _row(Icons.category_outlined, 'Type', seance.type),
           _row(Icons.calendar_today_outlined, 'Jour', seance.jour),
           _row(Icons.access_time, 'Horaire', '${seance.heureDebut} - ${seance.heureFin}'),
           _row(Icons.meeting_room_outlined, 'Salle', salle != null ? '${salle!.nom} (${salle!.type})' : '-'),
           _row(Icons.person_outline, 'Enseignant', enseignant?.nomComplet ?? '-'),
-          _row(Icons.groups_outlined, 'Groupe', groupe != null ? '${groupe!.nom} - ${groupe!.filiere}' : '-'),
+          _row(
+            Icons.groups_outlined,
+            'Groupe',
+            groupe != null ? '${groupe!.nom} - ${groupe!.filiere}' : 'Cours commun (${seance.semestre})',
+          ),
         ],
       ),
     );

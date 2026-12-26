@@ -86,12 +86,13 @@ class _EnseignantHomeState extends State<EnseignantHome> {
         final matiere = data.getMatiereById(s.matiereId);
         final salle = data.getSalleById(s.salleId);
         final groupe = data.getGroupeById(s.groupeId);
+        final destination = groupe?.nom ?? '${s.semestre} (cours commun)';
         return SeanceCard(
           seance: s,
           matiere: matiere,
           salle: salle,
           enseignant: widget.user,
-          sousTitre: '${salle?.nom ?? ''} • ${groupe?.nom ?? ''}',
+          sousTitre: '${salle?.nom ?? ''} • $destination',
           onTap: () {
             Navigator.push(context, MaterialPageRoute(
               builder: (_) => SeanceDetailScreen(

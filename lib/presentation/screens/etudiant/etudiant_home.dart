@@ -45,7 +45,9 @@ class _EtudiantHomeState extends State<EtudiantHome> {
                 Text('Bonjour, ${widget.user.prenom}', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 2),
                 Text(
-                  groupe != null ? 'Groupe: ${groupe.nom} (${groupe.filiere})' : 'Aucun groupe assigné',
+                  groupe != null
+                      ? '${groupe.filiere} • ${groupe.niveau} • ${groupe.nom}'
+                      : 'Aucun groupe assigné',
                   style: TextStyle(color: Colors.grey[700]),
                 ),
                 const SizedBox(height: 10),
