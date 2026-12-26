@@ -8,7 +8,7 @@ Application mobile Flutter pour la gestion et la consultation des emplois du tem
 
 Sujet: **Gestion des emplois du temps**
 
-Filière (démo): **Informatique Appliquée - Développement Mobile**
+Filière : **Informatique Appliquée - Développement Mobile**
 
 ## Fonctionnalités
 - Connexion locale (comptes de démonstration)
