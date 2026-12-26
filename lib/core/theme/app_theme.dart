@@ -1,18 +1,21 @@
 import 'package:flutter/material.dart';
 
 class AppTheme {
+  // Couleur proche de l'identité de l'Université Mohammed Premier.
+  static const Color umpMaroon = Color(0xFFA45D45);
+
   static ThemeData get lightTheme {
     final base = ColorScheme.fromSeed(
-      seedColor: const Color(0xFF2E6B4F),
+      seedColor: umpMaroon,
       brightness: Brightness.light,
     );
     return ThemeData(
       useMaterial3: true,
-      colorScheme: base,
-      scaffoldBackgroundColor: const Color(0xFFF6F7F5),
+      colorScheme: base.copyWith(primary: umpMaroon),
+      scaffoldBackgroundColor: const Color(0xFFF8F5F3),
       appBarTheme: AppBarTheme(
         backgroundColor: base.surface,
-        foregroundColor: base.onSurface,
+        foregroundColor: const Color(0xFF2F2523),
         elevation: 0,
         centerTitle: false,
       ),
@@ -24,6 +27,9 @@ class AppTheme {
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
         filled: true,
         fillColor: Colors.white,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(backgroundColor: umpMaroon, foregroundColor: Colors.white),
       ),
     );
   }
