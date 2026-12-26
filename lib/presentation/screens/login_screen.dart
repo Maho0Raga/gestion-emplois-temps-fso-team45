@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../../core/constants/app_constants.dart';
 import '../../domain/entities/utilisateur.dart';
 import '../providers/auth_provider.dart';
 import '../providers/data_provider.dart';
@@ -13,8 +14,8 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final _emailCtrl = TextEditingController();
-  final _passCtrl = TextEditingController();
+  final _emailCtrl = TextEditingController(text: 'admin@fso.ma');
+  final _passCtrl = TextEditingController(text: 'admin123');
   final _formKey = GlobalKey<FormState>();
   bool _obscure = true;
   bool _ready = false;
@@ -74,7 +75,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 24),
-                  Icon(Icons.calendar_month, size: 56, color: Theme.of(context).colorScheme.primary),
+                  Image.asset('assets/images/ump_logo.png', height: 110),
                   const SizedBox(height: 12),
                   Text(
                     'Gestion des emplois du temps',
@@ -83,9 +84,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Faculté des Sciences - Oujda',
+                    '${AppConstants.universite} • ${AppConstants.faculte}',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: Colors.grey[700]),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${AppConstants.filiere} • S1 / S3 / S5',
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
                   ),
                   const SizedBox(height: 28),
                   if (!_ready || data.loading)
@@ -146,7 +153,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 16),
                     Text('Comptes de démonstration', style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 8),
-                    ...data.utilisateurs.take(5).map((u) => ListTile(
+                    ..._demoAccounts(data.utilisateurs).map((u) => ListTile(
                           dense: true,
                           contentPadding: EdgeInsets.zero,
                           leading: CircleAvatar(
@@ -168,6 +175,11 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       ),
     );
+  }
+
+  List<Utilisateur> _demoAccounts(List<Utilisateur> users) {
+    const ids = ['u_admin', 'u_ens1', 'u_et1', 'u_et4', 'u_et5'];
+    return [for (final id in ids) ...users.where((u) => u.id == id)];
   }
 
   String _roleLabel(RoleUtilisateur role) {

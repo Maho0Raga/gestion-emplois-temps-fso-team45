@@ -20,7 +20,14 @@ class HomeScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_title(user.role)),
+        titleSpacing: 8,
+        title: Row(
+          children: [
+            Image.asset('assets/images/ump_logo.png', height: 34),
+            const SizedBox(width: 8),
+            Expanded(child: Text(_title(user.role), overflow: TextOverflow.ellipsis)),
+          ],
+        ),
         actions: [
           IconButton(
             tooltip: 'Profil',
