@@ -3,10 +3,12 @@
 Application mobile Flutter pour la gestion et la consultation des emplois du temps (FSO - Oujda).
 
 ## Équipe (Team 45)
-- Mahassine Aissi
-- Mustapha Kasm
+- Mahassin Aissi
+- Mustapha Kasmi
 
 Sujet: **Gestion des emplois du temps**
+
+Filière (démo): **Informatique Appliquée - Développement Mobile**
 
 ## Fonctionnalités
 - Connexion locale (comptes de démonstration)
@@ -71,7 +73,7 @@ lib/
 - Admin: `admin@fso.ma` / `admin123`
 - Enseignant: `omar.benali@fso.ma` / `ens123`
 - Enseignant: `sara.elamrani@fso.ma` / `ens123`
-- Étudiant: `mahassine@etu.fso.ma` / `etu123`
+- Étudiant: `mahassin@etu.fso.ma` / `etu123`
 - Étudiant: `mustapha@etu.fso.ma` / `etu123`
 
 ## Générer un APK

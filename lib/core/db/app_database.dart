@@ -92,8 +92,8 @@ class AppDatabase {
   Future<void> _seed(Database db) async {
     // Groupes
     final groupes = [
-      {'id': 'g1', 'nom': 'IA-S5-G1', 'filiere': 'IA/DI', 'niveau': 'S5'},
-      {'id': 'g2', 'nom': 'IA-S5-G2', 'filiere': 'IA/DI', 'niveau': 'S5'},
+      {'id': 'g1', 'nom': 'IA-S5-G1', 'filiere': 'Informatique Appliquée', 'niveau': 'S5'},
+      {'id': 'g2', 'nom': 'IA-S5-G2', 'filiere': 'Informatique Appliquée', 'niveau': 'S5'},
     ];
     for (final g in groupes) {
       await db.insert('groupes', g);
@@ -131,15 +131,15 @@ class AppDatabase {
       {
         'id': 'u_et1',
         'nom': 'Aissi',
-        'prenom': 'Mahassine',
-        'email': 'mahassine@etu.fso.ma',
+        'prenom': 'Mahassin',
+        'email': 'mahassin@etu.fso.ma',
         'mot_de_passe': 'etu123',
         'role': 'etudiant',
         'groupe_id': 'g1',
       },
       {
         'id': 'u_et2',
-        'nom': 'Kasm',
+        'nom': 'Kasmi',
         'prenom': 'Mustapha',
         'email': 'mustapha@etu.fso.ma',
         'mot_de_passe': 'etu123',
@@ -162,8 +162,8 @@ class AppDatabase {
 
     final matieres = [
       {'id': 'm1', 'nom': 'Développement Mobile', 'code': 'DEV-MOB', 'couleur': '0xFF2E7D5B'},
-      {'id': 'm2', 'nom': 'Intelligence Artificielle', 'code': 'IA', 'couleur': '0xFF3A6EA5'},
-      {'id': 'm3', 'nom': 'Bases de Données Avancées', 'code': 'BDA', 'couleur': '0xFFC07A2C'},
+      {'id': 'm2', 'nom': 'Programmation Dart/Flutter', 'code': 'DF', 'couleur': '0xFF3A6EA5'},
+      {'id': 'm3', 'nom': 'Bases de Données', 'code': 'BD', 'couleur': '0xFFC07A2C'},
       {'id': 'm4', 'nom': 'Réseaux Informatiques', 'code': 'RES', 'couleur': '0xFF7A4FA3'},
       {'id': 'm5', 'nom': 'Gestion de Projet', 'code': 'GP', 'couleur': '0xFFB24C4C'},
     ];
