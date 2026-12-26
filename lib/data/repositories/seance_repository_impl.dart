@@ -23,6 +23,7 @@ class SeanceRepositoryImpl implements SeanceRepository {
       matiereId: s.matiereId,
       enseignantId: s.enseignantId,
       groupeId: s.groupeId,
+      semestre: s.semestre,
       salleId: s.salleId,
       jour: s.jour,
       heureDebut: s.heureDebut,
