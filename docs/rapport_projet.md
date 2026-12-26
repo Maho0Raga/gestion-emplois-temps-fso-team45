@@ -163,25 +163,27 @@ Cette séparation facilite la lecture du code et la maintenance.
 
 - **Flutter** (SDK stable)
 - **Dart 3**
-- **SQLite** avec `sqflite`
+- **SQLite** avec `sqflite` (et `sqflite_common_ffi` pour l’exécution sur Linux)
 - **Provider** pour la gestion d’état
 - **shared_preferences** pour la session locale
 - **image_picker** et **path_provider** pour la photo de profil
-- **intl** pour le formatage des dates/heures
+- **intl**, **uuid**, **path**, **flutter_dotenv**
+- Identité visuelle : logo de l’Université Mohammed Premier (image PNG sans fond) et couleur `#A45D45`, utilisés dans l’interface et l’icône Android
 
 ## 11. Réalisation
 
 ### 11.1 Écran de connexion
-L’écran d’accueil affiche le logo de l’Université Mohammed Premier, le nom de la faculté et la filière Informatique Appliquée. L’utilisateur saisit son email et son mot de passe ; des comptes de démonstration sont proposés pour faciliter le test.
+L’écran d’accueil affiche le logo de l’Université Mohammed Premier (découpé sans fond), le nom de l’université, la Faculté des Sciences d’Oujda et la filière Informatique Appliquée (S1 / S3 / S5). La couleur principale de l’application est `#A45D45`. L’utilisateur saisit son email et son mot de passe ; des comptes de démonstration sont proposés pour faciliter le test.
 
 Comptes de démo :
 - Admin : `admin@fso.ma` / `admin123`
 - Enseignant : `omar.benali@fso.ma` / `ens123`
-- Étudiant : `mahassin@etu.fso.ma` / `etu123`
-- Étudiant : `mustapha@etu.fso.ma` / `etu123`
+- Étudiant S5 : `mahassin@etu.fso.ma` / `etu123`
+- Étudiant S1 : `yasmine@etu.fso.ma` / `etu123`
+- Étudiant S3 : `amine@etu.fso.ma` / `etu123`
 
 ### 11.2 Espace administrateur
-L’administrateur accède à un tableau de bord avec des statistiques (nombre de groupes, matières, salles, séances) et des menus de gestion.
+L’administrateur accède à un tableau de bord avec l’en-tête de l’université et des statistiques (8 groupes, 21 matières, 16 salles, 44 séances) ainsi que des menus de gestion.
 
 Il peut gérer :
 - les groupes ;
@@ -191,31 +193,49 @@ Il peut gérer :
 - les séances.
 
 ### 11.3 Espace enseignant
-L’enseignant consulte ses séances par jour. Il peut ouvrir une séance pour voir les détails.
+L’enseignant consulte ses séances par jour, avec le semestre et la salle ; un cours commun au semestre est signalé comme tel. Il peut ouvrir une séance pour voir les détails.
 
 ### 11.4 Espace étudiant
-L’étudiant consulte l’emploi du temps de son groupe. Il peut afficher les séances par jour ou par semaine.
+L’étudiant consulte l’emploi du temps de son groupe (filière, semestre et nom du groupe affichés), incluant les cours communs du semestre et ses TD. Il peut afficher les séances par jour ou par semaine.
 
 ### 11.5 Détail d’une séance
-L’écran de détail affiche : matière, type (Cours/TD/TP), jour, horaire, salle, enseignant et groupe.
+L’écran de détail affiche : semestre et filière, matière, type (Cours/TD/TP), jour, horaire, salle, enseignant et groupe (ou « Cours commun »).
 
 ### 11.6 Profil
 La page profil affiche les informations de l’utilisateur connecté. Elle permet aussi de prendre une photo avec la caméra ou de choisir une image depuis la galerie. Le chemin de la photo est enregistré localement.
 
 ## 11.7 Données de la faculté
 
-La base initiale est construite à partir des emplois du temps officiels 2026/2027 de la FSO Oujda (filière Informatique Appliquée) : semestres S1, S3 et S5 (Développement Informatique), modules réels (par exemple Algèbre 1 et Analyse 1 en S1, Modélisation Objet UML et Structure des données en C en S3, IHM en Java et Théorie des langues et compilation en S5), groupes IA-S1-G1/G2/G3, IA-S3-G1/G2/G3, IA-S5-G1/G2, et salles Amphi A/B/C/E/F/M, Bloc D et Bloc C. Les cours communs au semestre sont distingués des TD par groupe.
+La base initiale est construite à partir des emplois du temps officiels 2026/2027 de la FSO Oujda (filière Informatique Appliquée) :
+
+- **S1** : Algèbre 1, Analyse 1, Algorithmique et programmation 1, Programmation Python, Architecture et fonctionnement des ordinateurs, Électronique numérique, MTU SoftSkills ; groupes IA-S1-G1/G2/G3.
+- **S3** : Modélisation Objet UML, Structure des données en C, Programmation Web 2, Probabilités & statistiques, Système d’exploitation I, Recherche opérationnelle et optimisation, Langue étrangère 1 ; groupes IA-S3-G1/G2/G3.
+- **S5 (Développement Informatique)** : IHM en Java, Python pour IA, Théorie des langues et compilation, Langue anglaise, Développement mobile, Cloud computing et IoT, Innovation ; groupes IA-S5-G1/G2.
+- **Salles** : Amphi A/B/C/E/F/M, Bloc D (D1, D2, D3, D4, D12, D13, D14), Bloc C (C2, C3, C4).
+
+Les cours communs au semestre (`groupe_id` nul) sont distingués des TD par groupe. Les noms des enseignants restent fictifs car ils ne figurent pas sur les PDF.
 
 ## 12. Captures d’écran
 
-Les captures ci-dessous sont de vraies captures de l’application exécutée sur ordinateur Linux (`flutter build linux`), avec les données réelles de la FSO. Elles sont disponibles dans `docs/screenshots/` et dans le README du dépôt.
+Les captures ci-dessous sont de vraies captures de l’application exécutée sur ordinateur Linux (`flutter build linux`), avec les données réelles de la FSO, le logo UMP et la couleur `#A45D45`. Elles sont disponibles dans `docs/screenshots/` et dans le README du dépôt.
 
-- Connexion
-- Tableau de bord admin
-- Gestion des séances
-- Emploi du temps étudiant
-- Emploi du temps enseignant
-- Profil (caméra)
+### Connexion (logo UMP et identité de la faculté)
+![Connexion](screenshots/01-login.png)
+
+### Tableau de bord administrateur
+![Tableau de bord admin](screenshots/02-admin-dashboard.png)
+
+### Gestion des séances (modules et salles réels)
+![Gestion des séances](screenshots/03-admin-seances.png)
+
+### Emploi du temps étudiant (S5, vue semaine)
+![Emploi du temps étudiant](screenshots/04-etudiant-emploi.png)
+
+### Emploi du temps enseignant
+![Emploi du temps enseignant](screenshots/05-enseignant-emploi.png)
+
+### Profil (photo caméra / galerie)
+![Profil](screenshots/06-profil-camera.png)
 
 ## 13. Tests
 
@@ -227,12 +247,14 @@ Les tests ont été faits principalement de façon manuelle sur les cas suivants
 | Connexion avec mauvais mot de passe | Message d’erreur | OK |
 | Ajout d’un groupe | Groupe affiché dans la liste | OK |
 | Ajout d’une séance | Séance enregistrée | OK |
-| Conflit de salle | Blocage + message de conflit | OK |
-| Consultation étudiant | Affichage des séances du groupe | OK |
+| Conflit de salle / enseignant / groupe | Blocage + message de conflit | OK |
+| Consultation étudiant (cours communs + TD) | Affichage des séances du semestre et du groupe | OK |
 | Consultation enseignant | Affichage des séances de l’enseignant | OK |
-| Photo de profil | Image enregistrée localement | À tester sur appareil Android |
+| Exécution Linux et captures | Lancement de l’application et 6 captures réelles | OK |
+| Génération de l’APK (GitHub Actions) | Artifact `app-debug-apk` et release v1.0.0 | OK |
+| Photo de profil | Écran profil affiché ; prise de photo à tester sur Android | Écran OK |
 
-Un test Flutter de base (`flutter test`) est aussi présent dans le projet.
+Un test Flutter de base (`flutter test`) est aussi présent dans le projet, ainsi que l’analyse statique (`flutter analyze`, sans erreur).
 
 ## 14. Difficultés rencontrées
 
@@ -240,6 +262,8 @@ Un test Flutter de base (`flutter test`) est aussi présent dans le projet.
 - Gestion des relations entre les tables SQLite.
 - Vérification des conflits d’horaires (salle, enseignant, groupe).
 - Configuration de l’environnement Android SDK pour la génération de l’APK.
+- Initialisation de `sqflite_common_ffi` pour faire tourner la même base SQLite sur Linux.
+- Erreur 429 temporaire de Maven Central pendant un build CI ; résolue en relançant le workflow.
 
 ## 15. Limites
 
@@ -269,6 +293,8 @@ L’application répond au besoin principal : organiser les séances et permettr
 - Package sqflite : https://pub.dev/packages/sqflite
 - Package provider : https://pub.dev/packages/provider
 - Package image_picker : https://pub.dev/packages/image_picker
+- Emplois du temps officiels 2026/2027 de la Faculté des Sciences d’Oujda (filière Informatique Appliquée, S1/S3/S5, cours et TD)
+- APK Android (release v1.0.0) : https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/releases/tag/v1.0.0
 
 ## 19. Déclaration d’assistance
 

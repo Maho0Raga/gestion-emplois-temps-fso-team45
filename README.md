@@ -25,10 +25,10 @@ Couleur principale : `#A45D45` avec le logo de l'université intégré à l'inte
   - gestion des séances (emploi du temps)
   - détection de conflits (salle / enseignant / groupe)
 - Enseignant:
-  - consultation de son emploi du temps par jour
+  - consultation de ses séances de la semaine (cours communs au semestre et TD par groupe)
 - Étudiant:
-  - consultation de l'emploi du temps de son groupe (vue jour / semaine)
-- Détails d'une séance (matière, enseignant, salle, groupe, horaire)
+  - consultation de l'emploi du temps de son groupe, cours communs du semestre inclus (vue jour / semaine)
+- Détails d'une séance (filière, semestre, matière, type Cours/TD/TP, enseignant, salle, groupe, horaire)
 
 ## Technologies
 - Flutter (stable) / Dart 3
@@ -76,9 +76,9 @@ lib/
 ## Comptes de démonstration
 - Admin: `admin@fso.ma` / `admin123`
 - Enseignant: `omar.benali@fso.ma` / `ens123`
-- Enseignant: `sara.elamrani@fso.ma` / `ens123`
-- Étudiant: `mahassin@etu.fso.ma` / `etu123`
-- Étudiant: `mustapha@etu.fso.ma` / `etu123`
+- Étudiant S5 (IA-S5-G1): `mahassin@etu.fso.ma` / `etu123`
+- Étudiant S1 (IA-S1-G1): `yasmine@etu.fso.ma` / `etu123`
+- Étudiant S3 (IA-S3-G1): `amine@etu.fso.ma` / `etu123`
 
 ## Générer un APK
 ```bash
