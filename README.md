@@ -97,6 +97,10 @@ Le fichier APK sera généré dans `build/app/outputs/flutter-apk/app-release.ap
 - Le fichier `.env` est ignoré par Git (voir `.env.example`).
 - La page Profil permet d'ajouter une photo (caméra ou galerie) enregistrée localement sur l'appareil.
 
+## APK (test)
+- APK debug généré par GitHub Actions (artifact du workflow Build APK): https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/actions/workflows/build-apk.yml
+- Le fichier APK local (si téléchargé) peut être placé dans `docs/app-debug.apk`.
+
 ## Dépôt GitHub
 - https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45
 
