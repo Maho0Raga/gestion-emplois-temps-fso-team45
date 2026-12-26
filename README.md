@@ -82,6 +82,16 @@ flutter build apk --release
 ```
 Le fichier APK sera généré dans `build/app/outputs/flutter-apk/app-release.apk`.
 
+## Captures d'écran
+
+| Connexion | Tableau de bord (Admin) | Gestion des séances |
+|---|---|---|
+| ![Connexion](docs/screenshots/01-login.png) | ![Admin](docs/screenshots/02-admin-dashboard.png) | ![Séances](docs/screenshots/03-admin-seances.png) |
+
+| Emploi du temps (Étudiant) | Emploi du temps (Enseignant) | Profil (caméra) |
+|---|---|---|
+| ![Étudiant](docs/screenshots/04-etudiant-emploi.png) | ![Enseignant](docs/screenshots/05-enseignant-emploi.png) | ![Profil](docs/screenshots/06-profil-camera.png) |
+
 ## Remarques
 - Les données sont locales (SQLite) et fictives.
 - Le fichier `.env` est ignoré par Git (voir `.env.example`).
