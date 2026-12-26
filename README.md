@@ -1,5 +1,7 @@
 # Gestion des emplois du temps (Team 45)
 
+[![Télécharger l'APK](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-APK%20Android-A45D45?style=for-the-badge)](https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/releases/download/v1.0.0/app-debug.apk)
+
 Application mobile Flutter pour la gestion et la consultation des emplois du temps (FSO - Oujda).
 
 ## Équipe (Team 45)
@@ -109,9 +111,10 @@ Les noms des enseignants et des comptes de démonstration restent **fictifs** (l
 - La page Profil permet d'ajouter une photo (caméra ou galerie) enregistrée localement sur l'appareil.
 - Les captures d'écran ont été prises en exécutant l'application sur Linux (`flutter build linux`).
 
-## APK (test)
-- APK debug généré par GitHub Actions (artifact du workflow Build APK): https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/actions/workflows/build-apk.yml
-- Le fichier APK local (si téléchargé) peut être placé dans `docs/app-debug.apk`.
+## Télécharger l'application (APK Android)
+- **Lien direct :** [Télécharger app-debug.apk](https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/releases/download/v1.0.0/app-debug.apk)
+- **Page de la version :** https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/releases/tag/v1.0.0
+- L'APK est aussi disponible comme artifact du workflow [Build APK](https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/actions/workflows/build-apk.yml).
 
 ## Dépôt GitHub
 - https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45

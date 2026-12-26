@@ -13,7 +13,8 @@
 
 **Sujet :** Gestion des emplois du temps
 
-**Dépôt GitHub :** https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45
+**Dépôt GitHub :** https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45  
+**APK Android (téléchargement direct) :** https://github.com/Maho0Raga/gestion-emplois-temps-fso-team45/releases/download/v1.0.0/app-debug.apk
 
 ---
 
