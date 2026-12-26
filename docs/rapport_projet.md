@@ -2,7 +2,8 @@
 ## Gestion des emplois du temps
 
 **Module :** Développement Mobile (Dart / Flutter)  
-**Filière :** Informatique Appliquée / Développement Mobile — S5  
+**Université :** Université Mohammed Premier — Faculté des Sciences, Oujda  
+**Filière :** Informatique Appliquée (IA) — S5  
 **Année universitaire :** 2026–2027  
 **Responsable du module :** Pr. Aissa KERKOUR EL MIAD  
 
@@ -73,11 +74,11 @@ La gestion de présence n’a pas été développée dans la même version afin 
 ## 5. Besoins non fonctionnels
 
 - Application simple à utiliser.
-- Interface en français.
+- Interface en français, avec le logo de l’Université Mohammed Premier et sa couleur `#A45D45`.
 - Données stockées localement (SQLite).
-- Données fictives pour la démonstration.
+- Modules, groupes, salles et horaires issus des emplois du temps officiels de la FSO (2026/2027) ; seuls les noms des enseignants et les comptes sont fictifs.
 - Code organisé en couches.
-- Application Android.
+- Application Android (exécutable aussi sur Linux pour les tests et les captures).
 
 ## 6. Acteurs
 
@@ -105,7 +106,7 @@ La base de données locale contient les tables suivantes :
 - **utilisateurs** : id, nom, prenom, email, mot_de_passe, role, groupe_id
 - **matieres** : id, nom, code, couleur
 - **salles** : id, nom, type, capacite
-- **seances** : id, matiere_id, enseignant_id, groupe_id, salle_id, jour, heure_debut, heure_fin, type
+- **seances** : id, matiere_id, enseignant_id, groupe_id (nullable pour un cours commun au semestre), semestre, salle_id, jour, heure_debut, heure_fin, type
 
 ### 8.2 Relations
 
@@ -120,7 +121,7 @@ La base de données locale contient les tables suivantes :
 Avant d’enregistrer une séance, l’application vérifie :
 - si la salle est déjà occupée sur le même créneau ;
 - si l’enseignant a déjà une séance sur le même créneau ;
-- si le groupe a déjà une séance sur le même créneau.
+- si un groupe du même semestre a déjà une séance sur le même créneau (un cours sans groupe précisé est commun à tout le semestre).
 
 Si un conflit est trouvé, l’enregistrement est bloqué et un message s’affiche.
 
@@ -170,7 +171,7 @@ Cette séparation facilite la lecture du code et la maintenance.
 ## 11. Réalisation
 
 ### 11.1 Écran de connexion
-L’utilisateur saisit son email et son mot de passe. Des comptes de démonstration sont affichés pour faciliter le test.
+L’écran d’accueil affiche le logo de l’Université Mohammed Premier, le nom de la faculté et la filière Informatique Appliquée. L’utilisateur saisit son email et son mot de passe ; des comptes de démonstration sont proposés pour faciliter le test.
 
 Comptes de démo :
 - Admin : `admin@fso.ma` / `admin123`
@@ -200,9 +201,13 @@ L’écran de détail affiche : matière, type (Cours/TD/TP), jour, horaire, sal
 ### 11.6 Profil
 La page profil affiche les informations de l’utilisateur connecté. Elle permet aussi de prendre une photo avec la caméra ou de choisir une image depuis la galerie. Le chemin de la photo est enregistré localement.
 
+## 11.7 Données de la faculté
+
+La base initiale est construite à partir des emplois du temps officiels 2026/2027 de la FSO Oujda (filière Informatique Appliquée) : semestres S1, S3 et S5 (Développement Informatique), modules réels (par exemple Algèbre 1 et Analyse 1 en S1, Modélisation Objet UML et Structure des données en C en S3, IHM en Java et Théorie des langues et compilation en S5), groupes IA-S1-G1/G2/G3, IA-S3-G1/G2/G3, IA-S5-G1/G2, et salles Amphi A/B/C/E/F/M, Bloc D et Bloc C. Les cours communs au semestre sont distingués des TD par groupe.
+
 ## 12. Captures d’écran
 
-Les captures sont disponibles dans le dossier `docs/screenshots/` et dans le README du dépôt.
+Les captures ci-dessous sont de vraies captures de l’application exécutée sur ordinateur Linux (`flutter build linux`), avec les données réelles de la FSO. Elles sont disponibles dans `docs/screenshots/` et dans le README du dépôt.
 
 - Connexion
 - Tableau de bord admin
@@ -240,7 +245,7 @@ Un test Flutter de base (`flutter test`) est aussi présent dans le projet.
 - Authentification locale simple (non sécurisée pour un usage réel).
 - Pas de synchronisation en ligne.
 - Pas de gestion des absences/présences dans cette version.
-- Données de démonstration fictives.
+- Les noms des enseignants et les mots de passe sont fictifs (non présents dans les PDF officiels).
 
 ## 16. Perspectives
 
@@ -263,3 +268,7 @@ L’application répond au besoin principal : organiser les séances et permettr
 - Package sqflite : https://pub.dev/packages/sqflite
 - Package provider : https://pub.dev/packages/provider
 - Package image_picker : https://pub.dev/packages/image_picker
+
+## 19. Déclaration d’assistance
+
+Une partie de la mise en place technique (structure Flutter, scripts de génération des données et rédaction de ce rapport) a été réalisée avec l’aide d’un assistant IA. Les deux membres de l’équipe ont relu, testé et expliqué le code et les choix effectués, notamment la base SQLite, la détection de conflits et l’organisation en couches.
